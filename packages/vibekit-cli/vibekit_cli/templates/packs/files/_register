@@ -1,0 +1,10 @@
+  1) Add the new tool modules to app/tools/__init__.py:
+       "app.tools.read_file",
+       "app.tools.write_file",
+       "app.tools.list_files",
+       "app.tools.search_files",
+
+  2) (Optional) drop the FileTreePanel into a slot in App.tsx:
+       import FileTreePanel from "./panels/FileTreePanel";
+       ...
+       <Slot name="rightMid"><FileTreePanel/></Slot>

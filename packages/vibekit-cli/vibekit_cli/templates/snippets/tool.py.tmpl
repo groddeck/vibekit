@@ -1,0 +1,22 @@
+"""${snake} tool."""
+from __future__ import annotations
+
+from typing import Any
+
+from vibekit import Workspace, tool
+
+
+@tool(
+    name="${snake}",
+    description="TODO: describe what ${snake} does, in language Claude will use to decide whether to call it.",
+    input_schema={
+        "type": "object",
+        "properties": {
+            "example": {"type": "string", "description": "TODO: arg description"},
+        },
+        "required": ["example"],
+        "additionalProperties": False,
+    },
+)
+def ${snake}(workspace: Workspace, args: dict[str, Any]) -> dict[str, Any]:
+    raise NotImplementedError("Implement ${snake} in app/tools/${snake}.py.")

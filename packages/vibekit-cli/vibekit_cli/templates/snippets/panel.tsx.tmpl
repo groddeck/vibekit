@@ -1,0 +1,13 @@
+import { Section, useVibekit } from "@vibekit/ui";
+
+export default function ${Pascal}Panel() {
+  const { workspace } = useVibekit();
+  const items = workspace?.items || [];
+  return (
+    <Section title="${Pascal}" className="grow">
+      <div>
+        {items.length === 0 ? "No items yet." : `${items.length} item(s).`}
+      </div>
+    </Section>
+  );
+}

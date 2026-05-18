@@ -1,0 +1,40 @@
+import type { Item } from "@vibekit/ui";
+
+type Props = {
+  item: Item;
+  fileUrl: (path: string) => string;
+  selected?: boolean;
+  onSelect?: () => void;
+  onDelete?: () => void;
+};
+
+export default function ${Pascal}Item({ item, selected, onSelect, onDelete }: Props) {
+  return (
+    <div
+      className="vk-item-card"
+      onClick={onSelect}
+      style={{
+        cursor: onSelect ? "pointer" : "default",
+        outline: selected ? "2px solid var(--vk-accent)" : undefined,
+      }}
+      title={item.id}
+    >
+      {onDelete && (
+        <button
+          className="vk-item-delete"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          aria-label="Delete"
+        >
+          ×
+        </button>
+      )}
+      <div className="vk-item-meta">
+        <div className="vk-item-name">{item.id}</div>
+        <div className="vk-item-sub">${snake}</div>
+      </div>
+    </div>
+  );
+}

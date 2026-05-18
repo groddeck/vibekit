@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibekit-cli"
+version = "0.1.0"
+description = "CLI for scaffolding vibekit apps."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "vibekit>=0.1.0",
+]
+
+[project.scripts]
+vibekit = "vibekit_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vibekit_cli*"]
+
+[tool.setuptools.package-data]
+"vibekit_cli" = ["templates/**/*"]

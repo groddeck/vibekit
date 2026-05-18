@@ -1,0 +1,37 @@
+"""Helpers for the `${snake}` item kind.
+
+Use these from your tools instead of calling `register_item` directly so
+the kind shape stays consistent.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from vibekit import Workspace, list_items, register_item
+
+KIND = "${snake}"
+
+
+def register_${snake}(
+    workspace: Workspace,
+    *,
+    data: dict[str, Any],
+    id: str | None = None,
+    file_path: str | None = None,
+    metadata: dict[str, Any] | None = None,
+    source: str = "tool",
+) -> dict[str, Any]:
+    """Register a `${snake}` item in the workspace."""
+    return register_item(
+        workspace,
+        kind=KIND,
+        data=data,
+        id=id,
+        file_path=file_path,
+        metadata=metadata,
+        source=source,
+    )
+
+
+def list_${snake}s(workspace: Workspace) -> list[dict[str, Any]]:
+    return list_items(workspace, kind=KIND)
